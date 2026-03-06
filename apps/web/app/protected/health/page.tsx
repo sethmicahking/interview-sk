@@ -1,5 +1,5 @@
 import { HealthCheck } from "@/components/health-check";
-import { HydrateClient, orpc, prefetch } from "@/utils/orpc/server";
+import { HydrateClient, getQueryClient, getServerOrpc } from "@/utils/orpc/server";
 import { createClient } from "@/utils/supabase/server";
 import { redirect } from "next/navigation";
 
@@ -14,7 +14,9 @@ export default async function HealthPage() {
     return redirect("/sign-in");
   }
 
-  prefetch(orpc.health.check.queryOptions());
+  const orpc = await getServerOrpc();
+  const queryClient = getQueryClient();
+  await queryClient.prefetchQuery(orpc.health.check.queryOptions());
 
   return (
     <HydrateClient>

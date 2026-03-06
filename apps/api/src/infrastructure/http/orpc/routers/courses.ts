@@ -1,3 +1,4 @@
+import { coursesService } from "@/services/courses.service";
 import { z } from "zod";
 import { protectedProcedure } from "../init";
 
@@ -9,6 +10,6 @@ const courseSchema = z.object({
 
 export const coursesRouter = {
   list: protectedProcedure.output(z.array(courseSchema)).handler(async ({ context }) => {
-    throw new Error("Not implemented");
+    return coursesService.listEnrolled(context.user.id);
   }),
 };
